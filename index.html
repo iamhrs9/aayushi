@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aayushi’s Birthday Memory Vault</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- App Container -->
+    <div id="app-container">
+
+        <!-- Background Layer -->
+        <div class="bg-layer" style="background-image: url('assets/images/bg.png');"></div>
+        <div class="mesh-gradient"></div>
+
+        <!-- Screens -->
+        <div id="screens-wrapper">
+
+            <!-- Screen 1: Password Entry -->
+            <section id="screen-1" class="screen active">
+                <div class="screen-content center-content">
+                    <h1 class="glow-text">Shh... 🤫<br>This is Aayushi's<br>Memory Vault 💜</h1>
+
+                    <div class="glass-card login-card">
+                        <div class="heart-icon-container">
+                            <img src="assets/images/lock.png" alt="Lock Heart" class="heart-lock-img">
+                        </div>
+                        <p class="question-text">What do I call you when I'm mad? 🤨</p>
+                        <input type="text" id="password-input" placeholder="Type your answer...">
+                        <button id="unlock-btn" class="glass-btn primary-btn">Unlock Vault ✨</button>
+                    </div>
+
+                    <p class="hint-text" id="login-hint">Psst... it's something only we know 🤫</p>
+                </div>
+            </section>
+
+            <!-- Screen 2: Unlocking Animation -->
+            <section id="screen-2" class="screen">
+                <div class="screen-content center-content">
+                    <h2 class="glow-text loading-title">Unlocking our<br>memories...</h2>
+
+                    <div class="unlocking-visual">
+                        <div class="pulse-ring"></div>
+                        <img src="assets/images/lock.png" alt="Unlocking" class="heart-unlock-img pulse">
+                    </div>
+
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <p class="progress-text" id="progress-text">0%</p>
+                    </div>
+
+                    <p class="hint-text glow-text-subtle">Almost there... 💜</p>
+                </div>
+            </section>
+
+            <!-- Screen 3: Home Dashboard -->
+            <section id="screen-3" class="screen with-nav">
+                <header class="app-header">
+                    <div class="menu-icon"><i class="fas fa-bars"></i></div>
+                    <div class="greeting">
+                        <h2>Hey MY Rasmalai! 💜</h2>
+                        <p>Welcome to our little world 🌎✨</p>
+                    </div>
+                    <div class="music-icon" id="music-toggle-btn"><i class="fas fa-music"></i></div>
+                </header>
+
+
+
+                <div class="screen-content dashboard-content scrollable">
+                    <div class="masonry-grid">
+                        <!-- Polaroid 1 -->
+                        <div class="polaroid-card tilted-left" onclick="app.navigateTo(4)">
+                            <div class="polaroid-img-wrapper">
+                                <img src="assets/images/couple1.png" alt="Couple">
+                            </div>
+                            <div class="polaroid-caption">Selfie Swap Legends 🤓</div>
+                        </div>
+
+                        <!-- Sticky Note 1 -->
+                        <div class="sticky-note yellow tilted-right">
+                            <div class="pin"></div>
+                            <h4>Random Truth</h4>
+                            <p>"You are that 'one person' I never wanna lose. Period. 💜"</p>
+                        </div>
+
+                        <!-- Polaroid 2 -->
+                        <div class="polaroid-card tilted-right">
+                            <div class="polaroid-img-wrapper">
+                                <img src="assets/images/couple2.png" alt="Couple Night">
+                            </div>
+                            <div class="polaroid-caption">Under the stars ✨</div>
+                        </div>
+
+                        <!-- Sticky Note 2 -->
+                        <div class="sticky-note blue tilted-left">
+                            <div class="pin"></div>
+                            <h4>Things I love about you 💗</h4>
+                            <ul>
+                                <li>Your Smile</li>
+                                <li>Your Overthinking</li>
+                                <li>Your Hugs(mile nahi abhi tak)</li>
+                                <li>Your "Pagalpanti" 🤪</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Sticky Note 3 -->
+                        <div class="sticky-note pink tilted-right">
+                            <div class="pin"></div>
+                            <h4>Forever 💖</h4>
+                            <p>I love you Aayushi forever... chahe situation koi bhi ho I love you forever.. ✨</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen 4: Memory Detail -->
+            <section id="screen-4" class="screen detail-view">
+                <header class="app-header transparent">
+                    <div class="back-btn" onclick="app.navigateTo(3)"><i class="fas fa-arrow-left"></i></div>
+                    <div class="favorite-icon"><i class="fas fa-heart"></i></div>
+                </header>
+
+                <div class="screen-content center-top scrollable">
+                    <div class="polaroid-card large focus-card">
+                        <div class="polaroid-img-wrapper">
+                            <img src="assets/images/couple1.png" alt="Couple">
+                        </div>
+                        <div class="polaroid-caption center">
+                            <h3>Selfie Swap Legends 🤓</h3>
+                            <span class="date">12 May 2024</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel text-panel">
+                        <p>Can never get over our selfie wars! 😂🥂</p>
+                        <p>Every picture has a story & every story is special because it has you in it. 💖</p>
+                    </div>
+
+                    <div class="action-buttons">
+                        <div class="action-btn">
+                            <div class="icon-circle"><i class="fas fa-download"></i></div>
+                            <span>Download</span>
+                        </div>
+                        <div class="action-btn active">
+                            <div class="icon-circle"><i class="fas fa-heart"></i></div>
+                            <span>Favourite</span>
+                        </div>
+                        <div class="action-btn">
+                            <div class="icon-circle"><i class="fas fa-share-alt"></i></div>
+                            <span>Share</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen 5: Notes Wall -->
+            <section id="screen-5" class="screen with-nav">
+                <header class="app-header">
+                    <div class="back-btn" onclick="app.navigateTo(3)"><i class="fas fa-arrow-left"></i></div>
+                    <div class="header-title">
+                        <h2>Our Little Notes 💌</h2>
+                        <p>Words that stay, forever.</p>
+                    </div>
+                    <div class="options-icon"><i class="fas fa-ellipsis-h"></i></div>
+                </header>
+
+
+
+                <div class="screen-content notes-wall scrollable">
+                    <div class="notes-grid">
+                        <div class="sticky-note pink tilted-left">
+                            <p>That one night...<br><br>We talked about everything & nothing at 2 AM and promised we'll
+                                always have each other's back. 🫶</p>
+                        </div>
+
+                        <div class="sticky-note yellow tilted-right">
+                            <h4>Random Truth</h4>
+                            <p>You are that "one person" I never wanna lose. Period. 💜</p>
+                        </div>
+
+                        <div class="sticky-note blue tilted-left">
+                            <p>Tu + Main = <br><br>70% ladai<br>30% Romantic talks<br>100% Perfect 👑</p>
+                        </div>
+
+                        <div class="sticky-note purple w-full">
+                            <h4>Bucket List 📝</h4>
+                            <ul>
+                                <li>wannna hug you</li>
+                                <li>wanna kis you</li>
+                                <li>Our Playlist Live</li>
+                                <li>Many more ✨</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen 6: Memories Gallery -->
+            <section id="screen-6" class="screen with-nav">
+                <header class="app-header">
+                    <div class="header-title center-text w-full">
+                        <h2>All Our Memories 📸</h2>
+                        <p>Moments > Things.</p>
+                    </div>
+
+
+                </header>
+
+                <div class="screen-content gallery-view scrollable">
+                    <div class="gallery-grid">
+                        <div class="gallery-item"><img src="assets/images/IMG20260521092929.jpg" alt="Memory"></div>
+                        <div class="gallery-item"><img src="assets/images/IMG20260521092934.jpg" alt="Memory"></div>
+                        <div class="gallery-item"><img src="assets/images/IMG_20260521_094905.jpg" alt="Memory"></div>
+                        <div class="gallery-item"><img src="assets/images/IMG_20260523_065037.jpg" alt="Memory"></div>
+                        <div class="gallery-item"><img src="assets/images/Snapchat-282766299.jpg" alt="Memory"></div>
+
+                        <div class="gallery-item"><img src="assets/images/couple1.png" alt="Memory"></div>
+                        <div class="gallery-item"><img src="assets/images/couple2.png" alt="Memory"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen 7: Time Capsule -->
+            <section id="screen-7" class="screen with-nav">
+                <header class="app-header">
+                    <div class="header-title center-text w-full">
+                        <h2>Time Capsule 🚀</h2>
+                        <p>Messages for now & forever</p>
+                    </div>
+                </header>
+
+                <div class="toggle-tabs">
+                    <div class="toggle-bg"></div>
+                    <span class="tab active">For Now</span>
+                    <span class="tab">For Future</span>
+                </div>
+
+                <div class="screen-content capsule-messages scrollable">
+                    <div class="message-card glass-panel">
+                        <p>Happy Birthday Aayushi! 🎂💜</p>
+                        <p>You make my world brighter just by being in it. Thank you for all the little things you do
+                            that mean the world to me. 🥺</p>
+                        <div class="message-meta">12 May, 2024 • 12:00 AM</div>
+                    </div>
+
+                    <div class="message-card glass-panel">
+                        <p>Whenever life gets crazy, I hope these memories make you smile and remind you how special you
+                            are. Always. 💫</p>
+                        <div class="message-meta">12 May, 2024 • 12:05 AM</div>
+                    </div>
+
+                    <div class="illustration-area">
+                        <!-- Custom illustration or emoji setup here -->
+                        <div class="couple-silhouette"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen 8: Birthday Surprise -->
+            <section id="screen-8" class="screen finale-screen" style="background-image: url('assets/images/couple2.png'); background-size: cover; background-position: center;">
+                <div class="finale-overlay"></div>
+                
+                <!-- Floating Balloons -->
+                <div class="balloon b1">🎈</div>
+                <div class="balloon b2">🎈</div>
+                <div class="balloon b3">🎈</div>
+                <div class="balloon b4">🎈</div>
+                <div class="balloon b5">🎈</div>
+
+                <div class="fireworks-container"></div>
+                <div class="screen-content center-content scrollable" style="z-index: 2;">
+                    <h1 class="glow-text big-title" style="margin-top: 40px; font-size: 32px;">Happy Birthday<br>meri buggu mera bachha 😘💋😘<br>meri rasmalai! 🎉💜</h1>
+
+                    <p class="subtitle">You are my today<br>and all of my tomorrows. 🌙✨</p>
+
+                    <div class="heart-pulse-container">
+                        <div class="glowing-heart-large emoji-heart" style="font-size: 80px; display: flex; justify-content: center; align-items: center; background: none; text-shadow: 0 0 30px var(--primary-color);">💖</div>
+                    </div>
+
+                    <div class="glass-panel final-message-panel">
+                        <p>Thanks for being the most beautiful part of my life. 💖</p>
+                        <p>Here's to more adventures, more laughs & endless memories together! 🥂</p>
+                        <p class="signature">Forever yours, always. 💌</p>
+                    </div>
+
+                    <div class="bottom-action">
+                        <button class="icon-btn round-btn glow" onclick="app.navigateTo(3)"><i
+                                class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Music Player Modal -->
+        <div id="music-modal" class="glass-modal hidden-modal">
+            <div class="modal-content glass-card">
+                <div class="close-music" id="close-music-btn"><i class="fas fa-times"></i></div>
+                <h3 class="glow-text" style="font-size: 20px; margin-bottom: 10px;">Music dedicated to you 🎶</h3>
+                <p class="song-title" style="font-family: var(--font-hand); font-size: 24px; margin-bottom: 20px; color: var(--primary-color);">Our Special Song 💖</p>
+                
+                <audio id="bg-music" loop>
+                    <source src="assets/Dekha Hi Nahi_spotdown.org.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+
+                <div class="music-controls">
+                    <button id="play-pause-btn" class="icon-btn round-btn glow" style="width: 50px; height: 50px; font-size: 20px;">
+                        <i class="fas fa-play"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <nav id="bottom-nav" class="glass-nav hidden">
+            <a href="#" class="nav-item active" data-target="3">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item" data-target="6">
+                <i class="fas fa-images"></i>
+                <span>Memories</span>
+            </a>
+            <a href="#" class="nav-item main-action" data-target="8">
+                <div class="heart-btn"><i class="fas fa-heart"></i></div>
+            </a>
+            <a href="#" class="nav-item" data-target="5">
+                <i class="fas fa-sticky-note"></i>
+                <span>Notes</span>
+            </a>
+            <a href="#" class="nav-item" data-target="7">
+                <i class="fas fa-comment-alt"></i>
+                <span>Messages</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
